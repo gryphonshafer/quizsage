@@ -212,7 +212,7 @@ source.)
 
 =head2 -p, --print
 
-Print what is or would be changed Any line ending in "..." indicates a
+Print what is or would be changed. Any line ending in "..." indicates a
 section/block/set of changes, not changes themselves.
 
 =head2 -s, --save
