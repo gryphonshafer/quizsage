@@ -13,7 +13,7 @@
                 } );
                 html_class_list.add( type + '-' + name );
 
-                fetch(url);
+                fetch( url, { cache: 'no-store' } );
                 return false;
             };
         } );

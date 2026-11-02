@@ -42,7 +42,7 @@ export default {
             synonyms_url.searchParams.append( 'direct_lookup',         1 );
             synonyms_url.searchParams.append( 'reverse_lookup',        1 );
 
-            fetch(synonyms_url)
+            fetch( synonyms_url, { cache: 'no-cache' } )
                 .then( reply => reply.json() )
                 .then( matches => {
                     this.matched_terms = matches

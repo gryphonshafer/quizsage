@@ -92,7 +92,7 @@ omniframe.websocket.start({
     onclose  : () => received_an_on_close = true,
     onopen   : () => {
         if (received_an_on_close) {
-            fetch( url.pathname + url.search + '.json' )
+            fetch( url.pathname + url.search + '.json', { cache: 'no-store' } )
                 .then( reply => reply.json() )
                 .then( quiz_data => handle_fresh_quiz_data(
                     ( quiz_data.state ) ? quiz_data.state : quiz_data.settings
