@@ -167,7 +167,10 @@ sub meet ($self) {
                 );
 
                 my $settings = Load( encode( 'UTF-8', $self->param('settings') ) );
-                $settings->{roster}{data} = $self->param('roster_data');
+
+                $settings->{roster}{data}          = $self->param('roster_data');
+                $settings->{roster}{default_bible} = $self->param('default_bible')
+                    if ( $self->param('default_bible') );
 
                 $meet->create({
                     season_id => $self->param('season_id'),
@@ -223,7 +226,7 @@ sub meet ($self) {
                 my $default_bible = delete $meet->data->{settings}{roster}{default_bible};
 
                 delete $meet->data->{settings}{roster}{tags} unless ( $meet->data->{settings}{roster}{tags} );
-                delete $meet->data->{settings}{roster} unless ( $meet->data->{settings}{roster}->%* );
+                delete $meet->data->{settings}{roster}       unless ( $meet->data->{settings}{roster}->%*   );
 
                 ( my $yaml = decode( 'UTF-8', Dump( $meet->data->{settings} ) ) ) =~ s/^\-+//;
 
