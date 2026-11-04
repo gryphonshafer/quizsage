@@ -96,14 +96,7 @@ sub save_after_edit ( $self, $user_id = undef ) {
             }
 
             $rosters = $get_rosters->($settings);
-            if ( Dump( $rosters->{old} ) ne Dump( $rosters->{new} ) ) {
-                if ( $rosters->{old}->@* != $rosters->{new}->@* ) {
-                    push( @actions, 'save', 'build' );
-                }
-                else {
-                    push( @actions, 'propagate_roster', 'save' );
-                }
-            }
+            push( @actions, 'save', 'build' ) if ( Dump( $rosters->{old} ) ne Dump( $rosters->{new} ) );
         }
     }
     else {
@@ -245,6 +238,15 @@ sub save_after_edit ( $self, $user_id = undef ) {
 
     if ( grep { $_ eq 'save' } @actions ) {
         $self->notice( 'Meet ' . $self->id . ' editing: save' );
+
+        delete $self->data->{settings}{roster}{tags} unless (
+            ref $self->data->{settings}{roster}{tags} eq 'HASH' and
+            keys %{$self->data->{settings}{roster}{tags} }
+        );
+
+        delete $self->data->{settings}{roster}{default_bible}
+            unless ( $self->data->{settings}{roster}{default_bible} );
+
         $self->save;
     }
 
