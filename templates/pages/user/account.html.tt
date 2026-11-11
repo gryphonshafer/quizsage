@@ -42,3 +42,13 @@
             %]">
     </fieldset>
 </form>
+
+<p>
+    <b>Important Note:</b>
+    iCloud and other Apple services have been known to block email from QuizSage.
+    Please use an email address other than from iCloud or other Apple services.
+    If you have any difficulties
+    [% ( account_action_type == 'create' ) ? 'creating a new' : 'editing the current' %]
+    user account, please contact:
+    <a href="mailto:q@quizsage.org">q@quizsage.org</a>
+</p>

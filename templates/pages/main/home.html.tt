@@ -21,6 +21,14 @@
 
     [% PROCESS icon_link.html.tt data = [ ['Forgot Password'], '/user/forgot_password', 'forgot_password' ] %]
     <i>(or Resend Verification Email)</i>
+
+    <p>
+        <b>Important Note:</b>
+        iCloud and other Apple services have been known to block email from QuizSage.
+        Please use an email address other than from iCloud or other Apple services.
+        If you have any difficulties logging in, please contact:
+        <a href="mailto:q@quizsage.org">q@quizsage.org</a>
+    </p>
 [% ELSE %]
     <p>
         Logged in as: <b>[% user.data.first_name %]</b>.
