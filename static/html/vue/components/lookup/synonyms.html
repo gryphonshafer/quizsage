@@ -4,7 +4,12 @@
         <input type="text" v-model="text" placeholder="Word or Phrase">
     </label>
     <div class="material">
-        <span v-if="content" class="word">{{ content.term }}</span>
+        <a
+            v-if="content"
+            class="word"
+            :href="'https://thesaurus.com/browse/' + content.term"
+            target="thesaurus"
+        >{{ content.term }}</a>
         <ul v-if="content">
             <li v-for="meaning in content.meanings">
                 <i>
@@ -18,11 +23,15 @@
                 </i>
 
                 <ul v-if="! meaning.ignored && meaning.type != 'pron.'">
-                    <li v-for="
-                        set in meaning.synonyms
-                            .sort( ( a, b ) => b.verity - a.verity )
-                    ">
-                        {{ set.verity }}: {{ set.words.join(', ') }}
+                    <li v-for="set in meaning.synonyms.sort( ( a, b ) => b.verity - a.verity )">
+                        {{ set.verity }}:
+                        <template v-for="( word, index ) in set.words">
+                            <a
+                                class="synonym"
+                                :href="'https://thesaurus.com/browse/' + word"
+                                target="thesaurus"
+                            >{{ word }}</a><template v-if="index != set.words.length - 1">, </template>
+                        </template>
                     </li>
                 </ul>
             </li>

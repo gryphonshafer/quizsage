@@ -8,7 +8,11 @@
             v-for="term in matched_terms"
             :class="[ ...term.types, 'term', term.lookup ]"
         >{{ term.key }}<div class="details">
-            <span class="word">{{ term.synonyms.word }}</span>
+            <a
+                class="word"
+                :href="'https://thesaurus.com/browse/' + term.synonyms.word"
+                target="thesaurus"
+            >{{ term.synonyms.word }}</a>
             <ul>
                 <li v-for="meaning in term.synonyms.meanings">
                     <i>
@@ -26,7 +30,14 @@
                             set in meaning.synonyms
                                 .sort( ( a, b ) => b.verity - a.verity )
                         ">
-                            {{ set.verity }}: {{ set.words.join(', ') }}
+                            {{ set.verity }}:
+                            <template v-for="( word, index ) in set.words">
+                                <a
+                                    class="synonym"
+                                    :href="'https://thesaurus.com/browse/' + word"
+                                    target="thesaurus"
+                                >{{ word }}</a><template v-if="index != set.words.length - 1">, </template>
+                            </template>
                         </li>
                     </ul>
                 </li>

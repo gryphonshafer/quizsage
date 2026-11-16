@@ -1,6 +1,35 @@
 @use 'theme';
 @use 'themes';
 
+div.thesaurus,
+div.synonyms,
+div.details {
+    a.word,
+    a.synonym {
+        @include theme.apply( themes.$themes ) {
+            color: theme.get('text');
+        }
+
+        &:hover {
+            @include theme.apply( themes.$themes ) {
+                color: theme.get('a_link');
+            }
+        }
+    }
+
+    a.word {
+        font-weight: bold;
+    }
+
+    a.synonym {
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
 div#quiz,
 div#drill,
 div#queries {
@@ -123,11 +152,6 @@ div#queries {
                 white-space: normal;
             }
 
-            &.word {
-                font-weight    : bold;
-                text-decoration: underline;
-            }
-
             &.required {
                 @include theme.apply( themes.$themes ) {
                     color: theme.get('material_required_text');
@@ -165,6 +189,7 @@ div#queries {
                 max-height      : 20em;
                 overflow-y      : auto;
                 border          : 1px solid;
+                cursor          : default;
 
                 @include theme.apply( themes.$themes ) {
                     color       : theme.get('material_details_text');
@@ -305,11 +330,6 @@ div#queries {
 
                     @include theme.apply( themes.$styles, 'style' ) {
                         border-radius: theme.get('radius');
-                    }
-
-                    span.word {
-                        font-weight    : bold;
-                        text-decoration: underline;
                     }
 
                     ul {
@@ -637,11 +657,6 @@ div#lookup {
 
         input {
             margin-bottom: -0.125em;
-        }
-
-        span.word {
-            font-weight    : bold;
-            text-decoration: underline;
         }
 
         ul {
