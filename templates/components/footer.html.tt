@@ -1,30 +1,30 @@
 <footer>
     <span class="hide_priority_3">
-        &copy; <a href="https://cbqz.org">Christian Bible Quizzing</a> (CBQ)
+        &copy; <a target="cbqz" href="https://cbqz.org">Christian Bible Quizzing</a> (CBQ)
     </span>
     <span class="show_priority_3">
-        &copy; <a href="https://cbqz.org">CBQ</a>
+        &copy; <a target="cbqz" href="https://cbqz.org">CBQ</a>
     </span>
 
     <span class="separator">|</span>
-    <a href="https://cbqz.org/rules">Rule Book</a>
+    <a target="rulebook" href="https://cbqz.org/rules">Rule Book</a>
 
     <span class="separator">|</span>
-    <a href="[% c.url_for('/api') %]">API</a>
+    <a target="api" href="[% c.url_for('/api') %]">API</a>
 
     <span class="hide_priority_5">
         <span class="separator">|</span>
-        <a href="https://github.com/gryphonshafer/quizsage">GitHub</a>
+        <a target="github" href="https://github.com/gryphonshafer/quizsage">GitHub</a>
     </span>
 
     <span class="hide_priority_1">
         <span class="separator">|</span>
-        <a href="https://github.com/gryphonshafer/quizsage/commits/master">Revision History</a>
+        <a target="github" href="https://github.com/gryphonshafer/quizsage/commits/master">Revision History</a>
     </span>
 
     <span class="hide_priority_2">
         <span class="separator">|</span>
-        <a href="https://github.com/gryphonshafer/quizsage/issues">Report Issue</a>
+        <a target="github" href="https://github.com/gryphonshafer/quizsage/issues">Report Issue</a>
     </span>
 
     <span class="separator">|</span>
