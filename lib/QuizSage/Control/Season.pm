@@ -195,7 +195,7 @@ sub meet ($self) {
             }
             catch ($e) {
                 $self->notice( deat $e );
-                $meet->delete;
+                $meet->delete if $meet->id;
                 $self->flash( memo => {
                     class   => 'error',
                     message => ( length $e < 1024 )
