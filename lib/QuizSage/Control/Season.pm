@@ -80,12 +80,23 @@ sub record ($self) {
                 $yaml =~ s/^\-+//;
 
                 $self->stash(
-                    season   => $season,
-                    settings => $yaml,
-                    meets    => $self->_filter_and_sort(
-                        QuizSage::Model::Meet->new->every({ season_id => $self->param('season_id') })
-                    ),
+                    season     => $season,
+                    settings   => $yaml,
                     users_list => $self->stash('user')->active_users_list,
+                    meets      => [
+                        map {
+                            (
+                                $_->data->{start} = $time
+                                    ->parse( $_->data->{start} )
+                                    ->olsonize
+                                    ->format('%b %d, %Y %l:%M %p %Z')
+                            ) =~ s/\s+/ /g;
+                            $_;
+                        }
+                        $self->_filter_and_sort(
+                            QuizSage::Model::Meet->new->every({ season_id => $self->param('season_id') })
+                        )->@*,
+                    ],
                 );
             }
         }
@@ -229,6 +240,13 @@ sub meet ($self) {
                 delete $meet->data->{settings}{roster}       unless ( $meet->data->{settings}{roster}->%*   );
 
                 ( my $yaml = decode( 'UTF-8', Dump( $meet->data->{settings} ) ) ) =~ s/^\-+//;
+
+                (
+                    $meet->data->{start} = $time
+                        ->parse( $meet->data->{start} )
+                        ->olsonize
+                        ->format('%b %d, %Y %l:%M %p %Z')
+                ) =~ s/\s+/ /g;
 
                 $self->stash(
                     meet          => $meet,

@@ -78,7 +78,7 @@
                                 c.url_for( '/season/' _ meet.data.season_id _ '/meet/' _ meet.id _ '/edit' )
                             %]">[% meet.data.name %]</a></td>
                             <td>[% meet.data.location %]</td>
-                            <td>[% time( meet.data.start, '%a, %b %-e, %Y %-I:%M %p %Z' ) %]</td>
+                            <td>[% meet.data.start %]</td>
                             <td>
                                 [% IF meet.data.hidden %]<b><i>Hidden</i></b>[% ELSE %]Visible[% END %]
                             </td>
@@ -137,14 +137,7 @@
         </label>
         <label>
             Start:
-            <input type="text" name="start" value="[%
-                this_start = value('start');
-                IF this_start;
-                    date.format( this_start, '%b %-e, %Y' );
-                ELSE;
-                    '';
-                END;
-            %]" placeholder="Start">
+            <input type="text" name="start" value="[% value('start') %]" placeholder="Start">
         </label>
         <label>
             Days:
