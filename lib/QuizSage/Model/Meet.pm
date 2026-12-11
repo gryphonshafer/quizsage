@@ -967,7 +967,6 @@ The method will return a hashref with a structure similar to the following:
                   name: ...
                   appeals_declined: 0
                   timeouts_remaining: 1
-                  triggle_eligible: true
                   quizzers:
                     - bible: NIV
                       id: _1

@@ -180,27 +180,6 @@ export default class Quiz {
             message: message,
         } ) ) );
 
-        const numeric_id  = parseInt( this.state.board.find( row => row.current )?.id );
-        const letteric_id = this.state.board.find( row => row.current )?.id.match(/[a-zA-D]/g)?.join('');
-        if ( numeric_id && letteric_id ) this.state.teams
-            .flatMap( team => team.quizzers )
-            .filter( quizzer => quizzer.next_eligible )
-            .forEach( quizzer => {
-                if ( quizzer.next_eligible ) {
-                    if ( quizzer.next_eligible > numeric_id ) {
-                        quizzer.trigger_eligible = false;
-                    }
-                    else if ( quizzer.next_eligible == numeric_id && letteric_id == 'A' ) {
-                        quizzer.trigger_eligible = true;
-                        delete quizzer.next_eligible;
-                        messages.push( {
-                            type   : 'eligibility',
-                            message: quizzer.name + ' is eligible to trigger',
-                        } );
-                    }
-                }
-            } );
-
         return messages;
     }
 

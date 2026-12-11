@@ -100,12 +100,9 @@ export default class Scoring {
                     ! quizzer.score.open_book
                 ) ? this.ceiling_bonus : 0;
 
-                if (
-                    quizzer.score.correct + quizzer.score.open_book >= this.ceiling_full &&
-                    index === array.length - 1
-                ) {
+                if ( quizzer.score.correct + quizzer.score.open_book >= this.ceiling_full ) {
                     quizzer.trigger_eligible = false;
-                    messages.push(
+                    if ( index === array.length - 1 ) messages.push(
                         'Ceiling reached: ' + quizzer.name + '<br>'
                         + '<i>(' + quizzer.score.correct + ' correct'
                         + ( ( quizzer.score.incorrect ) ? ' ' : ', 0 incorrect, ' )
@@ -209,6 +206,22 @@ export default class Scoring {
                 );
             }
         } );
+
+        const numeric_id  = parseInt( quiz.state.board.find( row => row.current )?.id );
+        const letteric_id = quiz.state.board.find( row => row.current )?.id.match(/[a-zA-D]/g)?.join('');
+        if ( numeric_id && letteric_id ) quiz.state.teams
+            .flatMap( team => team.quizzers )
+            .filter( quizzer => quizzer.next_eligible )
+            .forEach( quizzer => {
+                if ( quizzer.next_eligible > numeric_id ) {
+                    quizzer.trigger_eligible = false;
+                }
+                else if ( quizzer.next_eligible == numeric_id && letteric_id == 'A' ) {
+                    quizzer.trigger_eligible = true;
+                    quizzer.next_eligible    = 0;
+                    messages.push( quizzer.name + ' is eligible to trigger' );
+                }
+            } );
 
         let position = 0;
 
