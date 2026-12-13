@@ -148,14 +148,8 @@ sub state ($self) {
         }
     }
 
-    my $quizzes_done = [ grep { not grep { $_->{current} } $_->{state}{board}->@* } @$quizzes_data ];
     my $brackets_done;
-
-    my $foreign_bibles_boost_factor =
-        ( $self->data->{settings}{skip_foreign_bibles_boost_factor} )
-            ? 1
-            : _fabricate_foreign_bibles_boost_factor($quizzes_data);
-
+    my $quizzes_done   = [ grep { not grep { $_->{current} } $_->{state}{board}->@* } @$quizzes_data ];
     my $find_team_done = sub ( $bracket, $team ) {
         my $team_done = undef;
 
@@ -212,6 +206,13 @@ sub state ($self) {
                 grep { $_->{bracket} eq $bracket->{name} and $_->{name} eq $name } @$quizzes_done;
             } @state_quizzes
         );
+
+        my $foreign_bibles_boost_factor =
+            ( $self->data->{settings}{skip_foreign_bibles_boost_factor} )
+                ? 1
+                : _fabricate_foreign_bibles_boost_factor(
+                    [ grep { $_->{bracket} eq $bracket->{name} } @$quizzes_done ]
+                );
 
         # determine team sort ranking via the following tie breaking sequence:
         #     1. points average for the bracket
